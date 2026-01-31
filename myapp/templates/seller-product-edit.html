@@ -1,0 +1,111 @@
+{% extends 'seller-header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+
+</head>
+
+<body>
+
+    <!-- Header Section End -->
+
+    <!-- Breadcrumb Begin -->
+    <div class="breadcrumb-option">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb__links">
+                        <a href="{% url 'index'  %}"><i class="fa fa-home"></i> Home</a>
+                        <span>Edit Product</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+
+    <!-- Contact Section Begin -->
+    <section class="contact spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-md-12">
+                    <div class="contact__content">
+                        <div class="contact__address">
+
+                            <div class="contact__form">
+                                <h5>Add Product</h5>
+                                {% if msg %}
+                                <b style="color: green;">{{msg}}</b>
+                                {% endif %}
+                                <form action="{% url 'seller-product-edit' pk=product.pk %}" method="post"
+                                    enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <select name="product_category">
+                                        <option>--- Select Product ---</option>
+
+                                        {% if product.product_category == "men" %}
+                                        <option value="men" selected>men</option>
+                                        <option value="women">women</option>
+                                        <option value="kids">kids</option>
+                                        <option value="accessories">accessories</option>
+
+                                        {% elif product.product_category == "women" %}
+                                        <option value="men">men</option>
+                                        <option value="women" selected>women</option>
+                                        <option value="kids">kids</option>
+                                        <option value="accessories">accessories</option>
+
+                                        {% elif product.product_category == "kids" %}
+                                        <option value="men">men</option>
+                                        <option value="women">women</option>
+                                        <option value="kids" selected>kids</option>
+                                        <option value="accessories">accessories</option>
+
+                                        {% elif product.product_category == "accessories" %}
+                                        <option value="men">men</option>
+                                        <option value="women">women</option>
+                                        <option value="kids">kids</option>
+                                        <option value="accessories" selected>accessories</option>
+
+                                        {% else %}
+                                        <option value="men">men</option>
+                                        <option value="women">women</option>
+                                        <option value="kids">kids</option>
+                                        <option value="accessories">accessories</option>
+                                        {% endif %}
+                                    </select>
+
+                               <input type="text" name="product_name" value="{{ product.product_name }}">
+
+
+                                    <input type="number" name="product_price" value="{{ product.product_price }}">
+
+                                    <img src="{{ product.product_image.url }}"
+                                        style="width: 100px; height: 100px; border-radius: 50%;">
+
+                                    <input type="file" name="product_image">
+
+                                    <textarea name="product_desc">{{ product.product_desc }}</textarea>
+
+                                    <button type="submit" class="site-btn">Update Product</button>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section End -->
+
+    <!-- Instagram Begin -->
+
+</body>
+
+</html>
+{% endblock %}
